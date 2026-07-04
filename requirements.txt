@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+requests
+rapidfuzz
+sentence-transformers
+groq
+mcp
+python-dotenv

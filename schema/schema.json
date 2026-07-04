@@ -1,0 +1,255 @@
+{
+  "$defs": {
+    "AnalysisResult": {
+      "properties": {
+        "clusters": {
+          "description": "Thematic clusters",
+          "items": {
+            "type": "string"
+          },
+          "title": "Clusters",
+          "type": "array"
+        },
+        "contradictions": {
+          "description": "Contradictions or open debates",
+          "items": {
+            "type": "string"
+          },
+          "title": "Contradictions",
+          "type": "array"
+        },
+        "gaps": {
+          "description": "Unexplored areas",
+          "items": {
+            "type": "string"
+          },
+          "title": "Gaps",
+          "type": "array"
+        }
+      },
+      "title": "AnalysisResult",
+      "type": "object"
+    },
+    "Edge": {
+      "properties": {
+        "from_id": {
+          "title": "From Id",
+          "type": "string"
+        },
+        "to_id": {
+          "title": "To Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "citation",
+            "similarity"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Similarity score, null for citation edges",
+          "title": "Weight"
+        }
+      },
+      "required": [
+        "from_id",
+        "to_id",
+        "type"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Paper": {
+      "properties": {
+        "id": {
+          "description": "Normalized unique identifier for the paper",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "authors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Authors",
+          "type": "array"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Year"
+        },
+        "abstract": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Abstract"
+        },
+        "source": {
+          "enum": [
+            "semantic_scholar",
+            "arxiv"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "arxiv_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arxiv Id"
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "citation_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citation Count"
+        },
+        "embedding": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Embedding"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
+        },
+        "s2_references": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "List of S2 paper IDs this paper cites",
+          "title": "S2 References"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "authors",
+        "year",
+        "abstract",
+        "source"
+      ],
+      "title": "Paper",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "papers": {
+      "items": {
+        "$ref": "#/$defs/Paper"
+      },
+      "title": "Papers",
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/Edge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "query": {
+      "title": "Query",
+      "type": "string"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "analysis": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AnalysisResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "papers",
+    "edges",
+    "query",
+    "generated_at"
+  ],
+  "title": "Graph",
+  "type": "object"
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "researchify": {
+      "command": "python",
+      "args": [
+        "-m",
+        "backend.mcp_server.server"
+      ],
+      "env": {
+        "GROQ_API_KEY": "your_groq_api_key_here",
+        "SEMANTIC_SCHOLAR_API_KEY": "s2k-D4kjeaM6SJhJynKPeqOIKMz5tM7gPAkbT0iLi6yE"
+      }
+    }
+  }
+}
